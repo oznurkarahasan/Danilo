@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Modu</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            min-height: 100vh;
+            background-size: cover;
+            background-position: center;
+            transition: background 0.8s ease;
+            /* güzel geçiş efekti */
+        }
+
+        h1 {
+            position: relative;
+            font-size: 50px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 25px;
+            /*color:linear-gradient(45deg, #ff7b00ff, #d54444ff, #ff8c00ff);  neon sarı yazı rengi */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow:
+                0 0 5px #f8da40ff,
+                0 0 7px #fcc560ff,
+                0 0 10px #f5a457ff,
+                0 0 13px #f9b44cff,
+                0 0 16px #fa924cff,
+                0 0 19px #fa6b47ff;
+        }
+
+        /* Arkadaki glow/table efekt */
+        h1::before {
+            content: "Pizza Modu";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 50px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.2);
+            /* arka plan glow */
+            filter: blur(15px);
+            z-index: -1;
+            padding: 0 15px;
+            border-radius: 10px;
+        }
+
+
+        .card {
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #ffe0b2;
+            width: 93%;
+            font-size: 16px;
+            transition: 0.25s;
+        }
+
+        input:focus {
+            border-color: #ff7043;
+            box-shadow: 0 0 8px rgba(255, 112, 67, 0.4);
+            outline: none;
+        }
+
+        #sendBtn {
+            padding: 12px;
+            background: linear-gradient(45deg, #f4a21fff, #fbb786ff, #f1a222ff);
+            color: black;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        #sendBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(229, 57, 53, 0.5);
+        }
+
+        #sendBtn:active {
+            transform: scale(0.95);
+        }
+
+        #response {
+            background: linear-gradient(45deg, #f4a21fff, #fbb786ff, #f1a222ff);
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            font-size: 15px;
+            line-height: 1.45;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.4s ease;
+            white-space: pre-line;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #pizzaLoader {
+            position: fixed;
+            inset: 0;
+            background: #1e1e1dff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeOut 1.2s ease 1.2s forwards;
+        }
+
+        .pizzaIcon {
+            width: 200px;
+            animation: zoomIn 1.2s ease;
+        }
+
+        @keyframes zoomIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            60% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-3px);
+            background: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            color: #d84315;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div id="pizzaLoader">
+        <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" class="pizzaIcon">
+    </div>
+
+    <a href="/" class="back-btn">← Asistana Dön</a>
+    <h1>Pizza Modu</h1>
+
+    <div class="card">
+        <input type="text" id="message" placeholder="yaz...">
+        <button id="sendBtn">Gönder</button>
+    </div>
+
+    <div id="response">Malzemeleri yazın, pizzanızı pişirelim! 🍕</div>
+
+    <script>
+        // Rastgele arka planlar
+        const backgrounds = [
+            'https://sm.ign.com/t/ign_kr/review/t/teenage-mu/teenage-mutant-ninja-turtles-the-cowabunga-collection-review_awrb.1280.jpg'
+        ];
+
+        // Sayfa her yüklendiğinde rastgele bir arka plan seç
+        window.addEventListener('load', () => {
+            const randomBg = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.body.style.backgroundImage = `url('${randomBg}')`;
+        });
+
+        const sendBtn = document.getElementById('sendBtn');
+        const messageInput = document.getElementById('message');
+        const responseDiv = document.getElementById('response');
+
+        sendBtn.addEventListener('click', async () => {
+            const message = messageInput.value.trim();
+            if (!message) return alert("Malzemeleri yazın!");
+
+            // Butonu pasif yap
+            sendBtn.disabled = true;
+            sendBtn.textContent = "Hazırlanıyor...";
+            sendBtn.style.opacity = "0.7";
+            sendBtn.style.cursor = "not-allowed";
+
+            try {
+                const res = await fetch("/pizza/make/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message }),
+                    credentials: "same-origin"
+                });
+
+                const data = await res.json();
+                responseDiv.textContent = data.response;
+
+                // Inputu temizle
+                messageInput.value = "";
+
+            } catch (err) {
+                console.error(err);
+                responseDiv.textContent = "⚠ Bir hata oluştu, lütfen tekrar deneyin.";
+            } finally {
+                // Butonu tekrar aktif yap
+                sendBtn.disabled = false;
+                sendBtn.textContent = "Gönder";
+                sendBtn.style.opacity = "1";
+                sendBtn.style.cursor = "pointer";
+            }
+        });
+    </script>
+
+</body>
+
+</html>
